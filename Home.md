@@ -4,14 +4,14 @@ How to easy use websocket protocol by gwt?
 
 Let me show a simple example. Client sends a simple number to server, Server sometimes sends a simple string.
 Client must know how to:
-1)send message (number)
-2)subsribe to server messages
-3)handle server message (string)
+* send message (number)
+* subsribe to server messages
+* handle server message (string)
 
 Step by step:
 1)add this library to project dependencies
 2)add this line to your gwt.xml file
-<inherits name="ru.kos.gwtwebsocket.WebSocket"/>
+`<inherits name="ru.kos.gwtwebsocket.WebSocket"/>`
 
 1)Create dto interfaces
 
