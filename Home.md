@@ -1,0 +1,27 @@
+Welcome to the gwt-websocket-lib wiki!
+
+How to easy use websocket protocol by gwt? 
+
+1)Create dto interfaces
+
+public interface ClientData {
+    Integer getA();
+    void setA(Integer a);
+}
+
+and ServerData
+
+WSConfiguration<ClientInfo, ServerInfo> wsConfiguration = new WSConfiguration<ClientInfo, ServerInfo>()
+                .withUrl("http://127.0.0.1:8080/websocketservice")
+                .withSubscribeUrl("/topic/info")
+                .withGClass(ServerInfo.class)
+                .withSClass(ClientInfo.class)
+                .withAutoBeanFactory(GWT.<DtoFactory>create(DtoFactory.class))
+                .withCallback(new WSCallback<ServerInfo>() {
+                    @Override
+                    public void onMessage(ServerInfo serverInfo) {
+                        String msg = serverInfo.getProblem() + "=" + serverInfo.getResult();
+                        msg += " " + serverInfo.getServerAddInfo().getTime();
+                        Window.alert(msg);
+                    }
+                });
