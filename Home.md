@@ -10,7 +10,16 @@ Client must know how to:
 
 ## Step by step:
 0)Ensure, that your server uses json data to communicate by websocket protocol
-1)add this library to project dependencies
+1)add this library to project dependencies 
+
+Gradle: 
+    compile group: 'ru.kosdev.gwtwebsocket', name: 'gwtwebsocket', version: '1.0'
+Maven:
+    <dependency>
+	<groupId>ru.kosdev.gwtwebsocket</groupId>
+	<artifactId>gwtwebsocket</artifactId>
+	<version>1.0</version>
+    </dependency> 
 
 2)add this line to your gwt.xml file
 `<inherits name="ru.kos.gwtwebsocket.WebSocket"/>`
