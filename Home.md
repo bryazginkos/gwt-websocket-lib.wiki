@@ -13,8 +13,10 @@ Client must know how to:
 1)add this library to project dependencies 
 
 Gradle: 
+
     compile group: 'ru.kosdev.gwtwebsocket', name: 'gwtwebsocket', version: '1.0'
 Maven:
+
     <dependency>
 	<groupId>ru.kosdev.gwtwebsocket</groupId>
 	<artifactId>gwtwebsocket</artifactId>
