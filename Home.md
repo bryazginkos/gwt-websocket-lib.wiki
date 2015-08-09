@@ -1,6 +1,7 @@
 Welcome to the gwt-websocket-lib wiki!
 
-Before start you can see the example-application [here]( You can see the example here: https://github.com/bryazginkos/gwt-websocket)
+Before start you can see the [example-application](https://github.com/bryazginkos/gwt-websocket).
+
 Also, if you russian-speaking, [here](http://www.kosdev.ru/2015/08/gwt-websocket.html) is library description.
 
 ## How to easy use websocket protocol (json) by gwt? 
