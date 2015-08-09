@@ -1,5 +1,8 @@
 Welcome to the gwt-websocket-lib wiki!
 
+Before start you can see the example-application [here]( You can see the example here: https://github.com/bryazginkos/gwt-websocket)
+Also, if you russian-speaking, [here](http://www.kosdev.ru/2015/08/gwt-websocket.html) is library description.
+
 ## How to easy use websocket protocol (json) by gwt? 
 
 Let me show a simple example. Client sends a simple number to server, Server sometimes sends a simple string.
@@ -14,13 +17,13 @@ Client must know how to:
 
 Gradle: 
 
-    compile group: 'ru.kosdev.gwtwebsocket', name: 'gwtwebsocket', version: '1.0'
+    compile group: 'ru.kosdev.gwtwebsocket', name: 'gwtwebsocket', version: '1.1'
 Maven:
 
     <dependency>
 	<groupId>ru.kosdev.gwtwebsocket</groupId>
 	<artifactId>gwtwebsocket</artifactId>
-	<version>1.0</version>
+	<version>1.1</version>
     </dependency> 
 
 2)add this line to your gwt.xml file
@@ -46,12 +49,7 @@ Maven:
                 .withSubscribeUrl("/topic/info")                   //url to subsribe
                 .withGClass(ServerData.class)                      //class to Get data from server
                 .withSClass(ClientData.class)                      //class to Send data to server
-                .withAutoBeanFactory(GWT.<DtoFactory>create(DtoFactory.class))
-                .withCallback(new WSCallback<ServerInfo>() {
-                    @Override
-                    public void onMessage(ServerData serverData) {
-                        Window.alert(serverData.getStr());
-                    }
+                .withAutoBeanFactory(GWT.<DtoFactory>create(DtoFactory.class));
                 });
 
 6)Create component with your configuration and connect to server:
@@ -59,8 +57,15 @@ Maven:
     WSComponent<ClientData, ServerData> wsComponent = new WSComponent<>(wsConfiguration);
     wsComponent.connect();
 
-7)Use it!
+7)Set callback to handle income messages:
+     wsComponent.setCallback(new WSCallback<ServerInfo>() {
+                    @Override
+                    public void onMessage(ServerData serverData) {
+                        Window.alert(serverData.getStr());
+                    }
+
+8)Send first data to server!
 
     wsComponent.send("app/say", new ClientData());
 
-All server messages will be handled by callback from configuration.
+All server messages will be handled by callback.
